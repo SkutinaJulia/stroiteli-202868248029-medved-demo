@@ -1,0 +1,29 @@
+
+/* правка Юли 13.11: низ главного фото и низ формы на одной линии; заголовок уменьшает правки-hero.js, если текст не влезает */
+@media (min-width: 861px) {
+  .s-hero { align-items: stretch !important; }
+  .s-hero__text { display: flex; flex-direction: column; }
+  .s-hero__photo { flex: 1 1 0; min-height: 220px; margin: 30px 0 0 !important; position: relative; }
+  .s-hero__photo img { position: absolute; inset: 0; width: 100%; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; object-position: center 60%; }
+  .s-hero__widget { position: static !important; align-self: start; }
+}
+
+/* правка Юли: без переносов слов в текстах */
+h1, h2, h3, p, li, a, span, b, figcaption, blockquote { -webkit-hyphens: manual !important; hyphens: manual !important; }
+
+/* правка Юли: 6 фото работ сеткой 3 × 2, вертикальные кадры */
+.s-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.s-mosaic figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--r); aspect-ratio: 3 / 4; }
+.s-mosaic img { width: 100%; height: 100%; aspect-ratio: auto !important; object-fit: cover; display: block; transition: transform .5s ease; }
+.s-mosaic figure:hover img { transform: scale(1.03); }
+.s-mosaic figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 26px 14px 10px; font-size: .82rem; font-weight: 600; color: #fff; background: linear-gradient(to top, rgb(0 0 0 / .6), transparent); }
+@media (max-width: 860px) {
+  .s-mosaic { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .s-mosaic figure:first-child { grid-column: auto; }
+  .s-mosaic figure:first-child img { aspect-ratio: auto !important; }
+}
+/* правка Юли 13.11: главное фото на телефоне не прячем – иначе сайт читается как портянка */
+@media (max-width: 860px) {
+  .s-hero__photo { display: block !important; margin: 22px 0 0 !important; }
+  .s-hero__photo img { aspect-ratio: 4 / 3 !important; height: auto !important; object-fit: cover; object-position: center 60%; }
+}
