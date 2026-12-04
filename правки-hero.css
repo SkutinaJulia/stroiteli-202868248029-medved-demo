@@ -27,3 +27,9 @@ h1, h2, h3, p, li, a, span, b, figcaption, blockquote { -webkit-hyphens: manual 
   .s-hero__photo { display: block !important; margin: 22px 0 0 !important; }
   .s-hero__photo img { aspect-ratio: 4 / 3 !important; height: auto !important; object-fit: cover; object-position: center 60%; }
 }
+
+/* 6 фото работ – 3 × 2 на компьютере, 2 × 3 на телефоне */
+.s-photos { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+.s-photos figure { grid-column: auto !important; grid-row: auto !important; margin: 0 !important; }
+.s-photos img { width: 100% !important; height: auto !important; aspect-ratio: 3 / 4 !important; object-fit: cover; }
+@media (max-width: 860px) { .s-photos { grid-template-columns: 1fr 1fr !important; gap: 8px !important; } }
