@@ -33,3 +33,7 @@ h1, h2, h3, p, li, a, span, b, figcaption, blockquote { -webkit-hyphens: manual 
 .s-photos figure { grid-column: auto !important; grid-row: auto !important; margin: 0 !important; }
 .s-photos img { width: 100% !important; height: auto !important; aspect-ratio: 3 / 4 !important; object-fit: cover; }
 @media (max-width: 860px) { .s-photos { grid-template-columns: 1fr 1fr !important; gap: 8px !important; } }
+
+/* логотип «Медведь» в шапке */
+.s-bar__brand { display: inline-flex; align-items: center; gap: 10px; }
+.s-bar__brand img { width: 46px; height: 46px; border-radius: 8px; display: block; }
