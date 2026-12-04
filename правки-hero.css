@@ -37,3 +37,17 @@ h1, h2, h3, p, li, a, span, b, figcaption, blockquote { -webkit-hyphens: manual 
 /* логотип «Медведь» в шапке */
 .s-bar__brand { display: inline-flex; align-items: center; gap: 10px; }
 .s-bar__brand img { width: 46px; height: 46px; border-radius: 8px; display: block; }
+
+/* правило Юли 04.12: первый выбор в форме – до 4 позиций по одной на строку, от 5 – две колонки */
+.s-widget fieldset:first-of-type .s-chips { display: flex !important; flex-direction: column; align-items: stretch; gap: 6px; }
+.s-widget fieldset:first-of-type .s-chips > * { display: flex; width: 100%; justify-content: space-between; box-sizing: border-box; }
+.s-widget fieldset:first-of-type .s-chips > * > small { margin-left: auto; }
+.s-widget fieldset:first-of-type .s-chips:has(> :nth-child(5)) { display: grid !important; grid-template-columns: 1fr 1fr; }
+/* чтобы форма с кнопкой помещалась в окно 1366×768 */
+@media (min-width: 861px) {
+  .s-hero { padding-top: 32px !important; }
+  .s-hero__widget .s-widget { padding-top: 16px !important; padding-bottom: 16px !important; }
+  .s-hero__widget .s-chips > * { padding-top: 7px !important; padding-bottom: 7px !important; min-height: 0 !important; }
+  .s-hero__widget fieldset { margin-top: 8px !important; margin-bottom: 0 !important; }
+  .s-hero__widget .s-btn--wide { margin-top: 8px !important; min-height: 44px !important; }
+}
